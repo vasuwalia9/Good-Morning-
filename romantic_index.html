@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Mini ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    background: linear-gradient(120deg,#ff9a9e,#fecfef,#fad0c4);
+}
+
+.card{
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    max-width:400px;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.name{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.message{
+    font-size:20px;
+    min-height:60px;
+}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:26px;
+    animation:float 7s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh) scale(1.6);
+        opacity:0;
+    }
+}
+
+.sun{
+    position:absolute;
+    top:40px;
+    font-size:60px;
+    animation:rise 6s ease-in-out infinite alternate;
+}
+
+@keyframes rise{
+    from{transform:translateY(20px);}
+    to{transform:translateY(-20px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun">🌅</div>
+
+<div class="card">
+<h1>Good Morning ☀️</h1>
+<div class="name">Mini ❤️</div>
+<div class="message" id="text"></div>
+<br>
+<div>Forever yours 💖</div>
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c1c0e9c13.mp3?filename=romantic-piano-ambient-110624.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const msg = "Every morning feels beautiful because I know you exist in my life. I hope your day is full of smiles, love, and happiness. You are my sunshine. ❤️";
+
+let i = 0;
+
+function typing(){
+    if(i < msg.length){
+        document.getElementById("text").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(typing,40);
+    }
+}
+
+typing();
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*4+3)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
